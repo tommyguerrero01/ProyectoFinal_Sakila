@@ -1,0 +1,11 @@
+com.sakila
+com.sakila.config
+com.sakila.controllers
+com.sakila.data
+com.sakila.data.annotations
+com.sakila.data.dao
+com.sakila.exceptions
+com.sakila.models
+com.sakila.reports
+com.sakila.util
+com.sakila.views

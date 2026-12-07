@@ -1,0 +1,97 @@
+@startuml DIAGRAMA_MODELO
+' Modelo de datos de sakila (llaves y relaciones)
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+skinparam defaultFontName Segoe UI
+skinparam defaultFontSize 11
+skinparam packageStyle rectangle
+skinparam nodesep 18
+skinparam ranksep 26
+hide empty members
+class Actor {
+  {field} **actorId** : Integer <<PK>>
+}
+class Address {
+  {field} **addressId** : Integer <<PK>>
+  {field} cityId : Integer <<FK city>>
+}
+class Category {
+  {field} **categoryId** : Integer <<PK>>
+}
+class City {
+  {field} **cityId** : Integer <<PK>>
+  {field} countryId : Integer <<FK country>>
+}
+class Country {
+  {field} **countryId** : Integer <<PK>>
+}
+class Customer {
+  {field} **customerId** : Integer <<PK>>
+  {field} storeId : Integer <<FK store>>
+  {field} addressId : Integer <<FK address>>
+}
+class Film {
+  {field} **filmId** : Integer <<PK>>
+  {field} languageId : Integer <<FK language>>
+  {field} originalLanguageId : Integer <<FK language>>
+}
+class FilmActor {
+  {field} **actorId** : Integer <<PK>>
+  {field} **filmId** : Integer <<PK>>
+}
+class FilmCategory {
+  {field} **filmId** : Integer <<PK>>
+  {field} **categoryId** : Integer <<PK>>
+}
+class Inventory {
+  {field} **inventoryId** : Integer <<PK>>
+  {field} filmId : Integer <<FK film>>
+  {field} storeId : Integer <<FK store>>
+}
+class Language {
+  {field} **languageId** : Integer <<PK>>
+}
+class Payment {
+  {field} **paymentId** : Integer <<PK>>
+  {field} customerId : Integer <<FK customer>>
+  {field} staffId : Integer <<FK staff>>
+  {field} rentalId : Integer <<FK rental>>
+}
+class Rental {
+  {field} **rentalId** : Integer <<PK>>
+  {field} inventoryId : Integer <<FK inventory>>
+  {field} customerId : Integer <<FK customer>>
+  {field} staffId : Integer <<FK staff>>
+}
+class Staff {
+  {field} **staffId** : Integer <<PK>>
+  {field} addressId : Integer <<FK address>>
+  {field} storeId : Integer <<FK store>>
+}
+class Store {
+  {field} **storeId** : Integer <<PK>>
+  {field} managerStaffId : Integer <<FK staff>>
+  {field} addressId : Integer <<FK address>>
+}
+Actor "1" --> "0..*" FilmActor
+Film "1" --> "0..*" FilmActor
+Film "1" --> "0..*" FilmCategory
+Category "1" --> "0..*" FilmCategory
+Film "1" --> "0..*" Inventory
+Store "1" --> "0..*" Inventory
+Inventory "1" --> "0..*" Rental
+Customer "1" --> "0..*" Rental
+Staff "1" --> "0..*" Rental
+Rental "0..1" --> "0..*" Payment
+Customer "1" --> "0..*" Payment
+Staff "1" --> "0..*" Payment
+Country "1" --> "0..*" City
+City "1" --> "0..*" Address
+Address "1" --> "0..*" Customer
+Address "1" --> "0..*" Staff
+Address "1" --> "0..*" Store
+Store "1" --> "0..*" Customer
+Store "1" --> "0..*" Staff
+Language "1" --> "0..*" Film
+@enduml

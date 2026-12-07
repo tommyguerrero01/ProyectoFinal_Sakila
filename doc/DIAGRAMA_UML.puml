@@ -1,0 +1,120 @@
+@startuml DIAGRAMA_UML
+' Arquitectura general - Sakila ORM Data Manager
+' Proyecto final INF514 Programacion II (Java) - UASD
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+skinparam defaultFontName Segoe UI
+skinparam defaultFontSize 11
+skinparam packageStyle rectangle
+skinparam nodesep 18
+skinparam ranksep 26
+hide empty members
+top to bottom direction
+package "com.sakila.data" {
+  interface "iDatapost<T>" as iDatapost {
+    +post(T) : T
+    +put(T) : T
+    +get(Object...) : T
+    +get(String, Object...) : List<T>
+    +delete(Object...) : boolean
+  }
+  abstract class "DataContext<T>" as DataContext {
+    -meta : EntityMeta<T>
+    -db : Db
+    +post(T) : T  {final}
+    +put(T) : T  {final}
+    +get(Object...) : T  {final}
+    +delete(Object...) : boolean  {final}
+    #consultar(String, Object...) : List<T>
+  }
+  class Db <<singleton>> {
+    +conexion() : Connection
+    +enTransaccion(Work<R>) : R
+  }
+  class EntityMeta<T> {
+    +de(Class<T>) : EntityMeta<T>
+    +sqlInsertar() : String
+  }
+  class FieldMeta {
+    +convertir(Object) : Object
+  }
+  class JdbcHelper <<utility>> {
+    +consultar(String, Object...) : List<Map<String,Object>>
+  }
+}
+package "com.sakila.data.dao" {
+  class FilmDao
+  class RentalDao
+}
+package "com.sakila.controllers" {
+  abstract class "CrudController<T>" as CrudController {
+    -dao : DataContext<T>
+    -lista : List<T>
+    +listar() : List<T>
+    +crear(T) : T
+    +actualizar(T) : T
+    +eliminar(Object...) : boolean
+    #validar(T)
+  }
+  class FilmController
+  class RentalController
+}
+package "com.sakila.models" {
+  class Film
+  class Rental
+  class Customer
+  class Payment
+}
+package "com.sakila.views" {
+  class MainView
+  class CrudView<T>
+  class EntityForm<T>
+  class ReportView
+  class Menu
+  class ConsoleInput <<utility>>
+  class TablePrinter <<utility>>
+}
+package "com.sakila.reports" {
+  class ReportService
+  class StatisticsService
+  class CsvExporter <<utility>>
+  class JsonExporter <<utility>>
+}
+package "com.sakila.util" {
+  class Validators <<utility>>
+}
+package "com.sakila.exceptions" {
+  class ValidationException
+  class DataAccessException
+}
+
+iDatapost <|.. DataContext
+DataContext <|-- FilmDao
+DataContext <|-- RentalDao
+CrudController <|-- FilmController
+CrudController <|-- RentalController
+FilmDao ..> Film : administra
+RentalDao ..> Rental : administra
+FilmController --> FilmDao : usa
+RentalController --> RentalDao : usa
+RentalController --> Film : valida
+RentalController --> Customer : valida
+RentalController --> Payment : registra
+CrudController o--> DataContext : delega
+DataContext --> EntityMeta : metadatos
+EntityMeta *-- FieldMeta
+DataContext --> Db : conexiones
+MainView --> CrudView
+MainView --> ReportView
+CrudView --> CrudController
+CrudView --> EntityForm
+ReportView --> ReportService
+ReportService --> StatisticsService
+ReportService --> CsvExporter
+ReportService --> JsonExporter
+ReportService --> JdbcHelper
+EntityForm --> Validators
+DataContext --> ValidationException
+DataContext --> DataAccessException
+@enduml

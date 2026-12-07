@@ -1,0 +1,82 @@
+@startuml DIAGRAMA_JERARQUIA
+' Jerarquia de repositorios (DAO) y controladores - Sakila ORM Data Manager
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+skinparam defaultFontName Segoe UI
+skinparam defaultFontSize 11
+skinparam packageStyle rectangle
+skinparam nodesep 18
+skinparam ranksep 26
+hide empty members
+left to right direction
+interface "iDatapost<T>" as iDatapost
+abstract class "DataContext<T>" as DataContext
+abstract class "CrudController<T>" as CrudController
+iDatapost <|.. DataContext
+package "com.sakila.data.dao" {
+  class ActorDao
+  class AddressDao
+  class CategoryDao
+  class CityDao
+  class CountryDao
+  class CustomerDao
+  class FilmDao
+  class FilmActorDao
+  class FilmCategoryDao
+  class InventoryDao
+  class LanguageDao
+  class PaymentDao
+  class RentalDao
+  class StaffDao
+  class StoreDao
+}
+package "com.sakila.controllers" {
+  class ActorController
+  class AddressController
+  class CategoryController
+  class CityController
+  class CountryController
+  class CustomerController
+  class FilmController
+  class FilmActorController
+  class FilmCategoryController
+  class InventoryController
+  class LanguageController
+  class PaymentController
+  class RentalController
+  class StaffController
+  class StoreController
+}
+DataContext <|-- ActorDao
+DataContext <|-- AddressDao
+DataContext <|-- CategoryDao
+DataContext <|-- CityDao
+DataContext <|-- CountryDao
+DataContext <|-- CustomerDao
+DataContext <|-- FilmDao
+DataContext <|-- FilmActorDao
+DataContext <|-- FilmCategoryDao
+DataContext <|-- InventoryDao
+DataContext <|-- LanguageDao
+DataContext <|-- PaymentDao
+DataContext <|-- RentalDao
+DataContext <|-- StaffDao
+DataContext <|-- StoreDao
+CrudController <|-- ActorController
+CrudController <|-- AddressController
+CrudController <|-- CategoryController
+CrudController <|-- CityController
+CrudController <|-- CountryController
+CrudController <|-- CustomerController
+CrudController <|-- FilmController
+CrudController <|-- FilmActorController
+CrudController <|-- FilmCategoryController
+CrudController <|-- InventoryController
+CrudController <|-- LanguageController
+CrudController <|-- PaymentController
+CrudController <|-- RentalController
+CrudController <|-- StaffController
+CrudController <|-- StoreController
+CrudController o--> DataContext : delega el CRUD
+@enduml
